@@ -1,4 +1,5 @@
-"""Actualiza los archivos .json de cada tema con los videos de sus listas de YouTube.
+"""Actualiza los archivos .json de cada tema con los videos de sus listas de YouTube,
+y canal.json con los números del canal que muestra la portada.
 
 Lo ejecuta el workflow .github/workflows/actualizar.yml todos los días.
 Requiere la variable de entorno YOUTUBE_API_KEY.
@@ -11,6 +12,8 @@ import requests
 
 API_KEY = os.getenv("YOUTUBE_API_KEY")
 API_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
+CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels"
+CHANNEL_ID = "UCHf85J5ad4OTphK9Aykw3cg"
 
 # Listas de reproducción (IDs sin parámetros extra como &si=...)
 PLAYLISTS = {
@@ -70,6 +73,42 @@ def actualizar_playlist(categoria, playlist_id):
     print(f"Se guardaron {len(videos)} videos en {categoria}.json\n")
 
 
+def contar_clases():
+    """Cuenta los videos distintos que hay en los .json de los temas."""
+    ids = set()
+    for categoria in PLAYLISTS:
+        try:
+            with open(f"{categoria}.json", encoding="utf-8") as f:
+                ids.update(video["videoId"] for video in json.load(f))
+        except (OSError, ValueError, KeyError):
+            pass
+    return len(ids)
+
+
+def actualizar_canal():
+    """Guarda en canal.json suscriptores, visualizaciones y cantidad de clases."""
+    print("Obteniendo estadísticas del canal...")
+    response = requests.get(
+        CHANNELS_URL,
+        params={"part": "statistics", "id": CHANNEL_ID, "key": API_KEY},
+        timeout=30,
+    )
+    data = response.json()
+    if not data.get("items"):
+        raise RuntimeError(data)
+    stats = data["items"][0]["statistics"]
+
+    canal = {
+        "suscriptores": None if stats.get("hiddenSubscriberCount") else int(stats.get("subscriberCount", 0)),
+        "visualizaciones": int(stats.get("viewCount", 0)),
+        "videos": int(stats.get("videoCount", 0)),
+        "clases": contar_clases(),
+    }
+    with open("canal.json", "w", encoding="utf-8") as f:
+        json.dump(canal, f, ensure_ascii=False, indent=4)
+    print(f"Se guardó canal.json: {canal}\n")
+
+
 if __name__ == "__main__":
     if not API_KEY:
         sys.exit("Falta la variable de entorno YOUTUBE_API_KEY")
@@ -81,6 +120,12 @@ if __name__ == "__main__":
         except Exception as exc:  # una lista que falla no frena a las demás
             errores += 1
             print(f"Error al obtener los datos para {categoria}: {exc}\n")
+
+    try:
+        actualizar_canal()
+    except Exception as exc:
+        errores += 1
+        print(f"Error al obtener las estadísticas del canal: {exc}\n")
 
     print("Proceso de actualización finalizado.")
     sys.exit(1 if errores else 0)
