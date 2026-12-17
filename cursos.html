@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6X1NQJZHP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-X6X1NQJZHP');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | Fisio Manía</title>
+    <meta name="description" content="Cursos completos de Fisio Manía para profundizar en fisiología humana. Curso integral de regulación del pH y equilibrio ácido-base, con animaciones y cuestionarios.">
+    <meta name="author" content="Dra. Valeria Rivarola">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a2e35">
+    <link rel="canonical" href="https://fisiomania.com.ar/cursos.html">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Fisio Manía">
+    <meta property="og:title" content="Cursos | Fisio Manía">
+    <meta property="og:description" content="Curso integral de regulación del pH y equilibrio ácido-base: buffers, pH intracelular, pulmón, riñón y entornos locales.">
+    <meta property="og:url" content="https://fisiomania.com.ar/cursos.html">
+    <meta property="og:image" content="https://fisiomania.com.ar/assets/img/Fisiologia%20pH.png">
+    <meta property="og:image:alt" content="Fisio Manía: fisiología del pH">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cursos | Fisio Manía">
+    <meta name="twitter:description" content="Curso integral de regulación del pH y equilibrio ácido-base.">
+    <meta name="twitter:image" content="https://fisiomania.com.ar/assets/img/Fisiologia%20pH.png">
+
+    <style>
+        :root {
+            --teal-950: #061f24;
+            --teal-900: #0a2e35;
+            --teal-800: #10434b;
+            --teal-700: #17616a;
+            --teal-100: #dceff0;
+            --cream: #f7f8f5;
+            --white: #ffffff;
+            --ink: #173238;
+            --muted: #607276;
+            --line: #dbe5e6;
+            --accent: #d8a83e;
+            --accent-soft: #f6e8bf;
+            --radius: 22px;
+            --shadow: 0 16px 45px rgba(6,31,36,.10);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,46,53,.96);
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-inner {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -.03em;
+        }
+
+        .brand span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: rgba(255,255,255,.82);
+            font-size: .92rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover { color: white; }
+
+        .nav-cta {
+            padding: 10px 17px;
+    border-radius: 999px;
+    background: #FF0000;
+    color: white !important;
+    font-weight: 700;
+        }
+
+        .nav-toggle {
+            display: none;
+            border: 1px solid rgba(255,255,255,.25);
+            background: transparent;
+            color: white;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background:
+                radial-gradient(circle at 82% 25%, rgba(216,168,62,.18), transparent 25%),
+                radial-gradient(circle at 15% 90%, rgba(23,97,106,.55), transparent 30%),
+                var(--teal-900);
+            padding: 92px 0 86px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+            right: -120px;
+            bottom: -250px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #f4d98f;
+            font-size: .82rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        h1 {
+            margin: 0 0 22px;
+            max-width: 720px;
+            font-size: clamp(2.7rem, 6vw, 5.2rem);
+            line-height: .98;
+            letter-spacing: -.055em;
+        }
+
+        .hero-lead {
+            max-width: 650px;
+            margin: 0 0 32px;
+            color: rgba(255,255,255,.80);
+            font-size: clamp(1.05rem, 2vw, 1.28rem);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            padding: 12px 21px;
+            border-radius: 12px;
+            font-weight: 800;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: white;
+            color: var(--teal-900);
+        }
+
+        .btn-secondary {
+            color: white;
+            border: 1px solid rgba(255,255,255,.30);
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            color: rgba(255,255,255,.58);
+            font-size: .88rem;
+        }
+
+        .hero-visual {
+            min-height: 310px;
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-orbit {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-orbit::before,
+        .hero-orbit::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+        }
+
+        .hero-orbit::before { inset: 32px; }
+        .hero-orbit::after { inset: 65px; }
+
+        .hero-core {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.18);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 35px rgba(216,168,62,.10);
+        }
+
+        .hero-core img {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            object-position: 50% 42%;
+            filter: drop-shadow(0 5px 12px rgba(0,0,0,.20));
+        }
+
+        .dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 7px rgba(216,168,62,.12);
+        }
+
+        .dot-1 { top: 28px; left: 120px; }
+        .dot-2 { right: 28px; top: 128px; }
+        .dot-3 { bottom: 38px; left: 72px; }
+
+        /* SECTIONS */
+        .section { padding: 88px 0; }
+
+        .section-alt { background: white; }
+
+        .section-head {
+            max-width: 700px;
+            margin-bottom: 42px;
+        }
+
+        .section-kicker {
+            color: var(--teal-700);
+            font-size: .78rem;
+            font-weight: 900;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.08;
+            letter-spacing: -.04em;
+        }
+
+        .section-intro {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        /* THREE PATHS */
+        .paths {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .path {
+            padding: 28px;
+            border: 1px solid var(--line);
+            background: #e8f3f3;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 28px rgba(6,31,36,.04);
+        }
+
+        .path-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            background: var(--teal-100);
+            color: var(--teal-900);
+            font-size: 1.25rem;
+        }
+
+        .path h3 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+        }
+
+        .path p {
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        .text-link {
+            color: var(--teal-700);
+            font-weight: 800;
+        }
+
+        .text-link::after { content: "  →"; }
+
+        /* TOPICS */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .topic {
+            min-height: 170px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: #0a2e35;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .topic:hover {
+            transform: translateY(-4px);
+            border-color: var(--teal-700);
+        }
+
+        .topic-symbol {
+            font-size: 1.7rem;
+            margin-bottom: auto;
+        }
+
+       .topic h3 {
+    margin: 0 0 5px;
+    font-size: 1.08rem;
+    color: white;
+}
+
+.topic p {
+    margin: 0;
+    color: rgba(255,255,255,.72);
+    font-size: .84rem;
+}
+        /* SIMULATIONS */
+        .sim-section {
+            color: white;
+            background: var(--teal-900);
+        }
+
+        .sim-section .section-kicker { color: #f4d98f; }
+        .sim-section .section-intro { color: rgba(255,255,255,.68); }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .sim-panel {
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: var(--radius);
+            background: rgba(255,255,255,.055);
+        }
+
+        .sim-label {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(216,168,62,.15);
+            color: #f4d98f;
+            font-size: .72rem;
+            font-weight: 900;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .sim-panel h3 { margin: 0 0 9px; font-size: 1.4rem; }
+
+        .sim-panel p {
+            color: rgba(255,255,255,.68);
+            margin: 0 0 20px;
+        }
+
+        .sim-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .sim-item {
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.08);
+            color: rgba(255,255,255,.78);
+            font-size: .8rem;
+        }
+
+        .sim-btn {
+            display: inline-flex;
+            padding: 11px 16px;
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 10px;
+            color: white;
+            font-weight: 800;
+        }
+
+        .sim-btn:hover { background: rgba(255,255,255,.08); }
+
+        .live-box {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,.10);
+            color: rgba(255,255,255,.62);
+            font-size: .88rem;
+        }
+
+        .live-box strong { color: #f4d98f; }
+
+        /* YOUTUBE */
+        .youtube {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 30px;
+            padding: 36px;
+            border-radius: var(--radius);
+            background: #f3e8e5;
+        }
+
+        .youtube h2 { margin-bottom: 8px; }
+
+        .youtube p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .yt-btn {
+            background: #b51f24;
+            color: white;
+            white-space: nowrap;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: .7fr 1.3fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-title {
+            position: sticky;
+            top: 110px;
+        }
+
+        .quote {
+            margin: 0 0 22px;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--teal-900);
+        }
+
+        .about-copy p {
+            color: var(--muted);
+            margin: 0 0 17px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .stat {
+            padding: 18px;
+            border-radius: 15px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--teal-800);
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            padding: 82px 0;
+            color: white;
+            background: var(--teal-950);
+            text-align: center;
+        }
+
+        .final-cta h2 { max-width: 720px; margin: 0 auto 14px; }
+
+        .final-cta p {
+            max-width: 600px;
+            margin: 0 auto 26px;
+            color: rgba(255,255,255,.64);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px 0;
+            color: rgba(255,255,255,.60);
+            background: #04181c;
+            font-size: .86rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        @media (max-width: 950px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero-visual { display: none; }
+            .topic-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-title { position: static; }
+        }
+
+        @media (max-width: 760px) {
+            .container { width: min(100% - 28px, 1160px); }
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                left: 14px;
+                right: 14px;
+                top: 68px;
+                padding: 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                border-radius: 16px;
+                background: var(--teal-950);
+                box-shadow: var(--shadow);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px; }
+            .nav-cta { text-align: center; }
+            .hero { padding: 68px 0; }
+            .section { padding: 62px 0; }
+            .paths, .sim-grid { grid-template-columns: 1fr; }
+            .topic-grid { grid-template-columns: 1fr 1fr; }
+            .youtube { grid-template-columns: 1fr; padding: 26px; }
+            .stats { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (max-width: 440px) {
+            h1 { font-size: 2.65rem; }
+            .topic-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn, .topic { transition: none; }
+        }
+
+        .page-hero { padding: 80px 0 70px; background: var(--teal-900); color: white; }
+        .page-hero h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; margin: 14px 0 16px; }
+        .page-hero p { color: rgba(255,255,255,.78); max-width: 720px; font-size: 1.12rem; margin: 0; }
+        .course {
+            display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px;
+            background: white; border: 1px solid var(--line); border-radius: var(--radius);
+            box-shadow: var(--shadow); padding: 42px;
+        }
+        .course h2 { margin: 6px 0 14px; font-size: 1.9rem; line-height: 1.2; }
+        .course p { color: var(--muted); }
+        .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+        .badge {
+            background: var(--teal-100); color: var(--teal-800); border-radius: 999px;
+            padding: 5px 12px; font-size: .85rem; font-weight: 600;
+        }
+        .badge-accent { background: var(--accent-soft); color: #7a5a12; }
+        .syllabus { margin: 0; padding-left: 20px; color: var(--ink); }
+        .syllabus li { margin-bottom: 6px; }
+        .course-side h3 { margin-top: 0; }
+        .course-actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .course .btn-primary { background: var(--teal-900); color: white; }
+        .course .btn-secondary { background: transparent; color: var(--teal-900); border: 1px solid var(--line); }
+        .free-note {
+            margin-top: 34px; padding: 22px 26px; border-left: 4px solid var(--accent);
+            background: white; border-radius: 12px; color: var(--muted);
+        }
+        .free-note strong { color: var(--ink); }
+        @media (max-width: 900px) { .course { grid-template-columns: 1fr; padding: 28px; } }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html">Fisio<span>Manía</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+                Menú
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html#aprender">Aprender</a>
+                <a href="simulaciones.html">Simulaciones</a>
+                <a href="cursos.html" aria-current="page">Cursos</a>
+                <a href="sobre-fisiomania.html">Sobre Fisio Manía</a>
+                <a href="https://www.youtube.com/channel/UCHf85J5ad4OTphK9Aykw3cg" target="_blank" rel="noopener" class="nav-cta">YouTube ↗</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="container">
+            <div class="eyebrow">Cursos</div>
+            <h1>Para quienes quieran ir más a fondo.</h1>
+            <p>
+                Las clases y simulaciones de Fisio Manía son y van a seguir siendo gratuitas.
+                Los cursos son un recorrido completo y ordenado por un tema, con material extra,
+                para quien quiera profundizar.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+
+                <article class="course">
+                    <div>
+                        <div class="section-kicker">Curso integral · Regulación del pH</div>
+                        <h2>Cómo regula el pH el cuerpo humano: de las moléculas a los órganos</h2>
+                        <p>
+                            El pH suele enseñarse por partes: los buffers en un capítulo, el riñón en otro,
+                            el estómago en otro. Este curso lo integra todo y lo mira desde todos los ángulos,
+                            para entender no solo cada mecanismo sino cómo funcionan juntos.
+                        </p>
+
+                        <div class="badges">
+                            <span class="badge">30 clases con animaciones</span>
+                            <span class="badge">9 secciones con cuestionarios</span>
+                            <span class="badge">2 actividades prácticas</span>
+                            <span class="badge badge-accent">En inglés</span>
+                            <span class="badge badge-accent">Pago · en Udemy</span>
+                        </div>
+
+                        <div class="course-actions">
+                            <a class="btn btn-primary" href="https://www.udemy.com/course/all-about-human-body-ph-regulation/?referralCode=2E1FC5F483E850C9552C" target="_blank" rel="noopener">Ver el curso en Udemy ↗</a>
+                            <a class="btn btn-secondary" href="regulacion-ph.html">Clases gratuitas de pH</a>
+                        </div>
+                    </div>
+
+                    <div class="course-side">
+                        <h3>Qué incluye</h3>
+                        <ul class="syllabus">
+                            <li>Ácidos, bases, pKa y por qué el pH importa para las biomoléculas</li>
+                            <li>De dónde vienen las cargas de ácido y de base</li>
+                            <li>Buffers: CO₂/bicarbonato, hemoglobina y otros buffers de la sangre</li>
+                            <li>Cómo se mide el pH, y un indicador natural hecho en casa</li>
+                            <li>Regulación del pH intracelular frente a cargas ácidas y alcalinas</li>
+                            <li>El rol del pulmón</li>
+                            <li>El riñón en detalle: reabsorción y formación de bicarbonato nuevo, excreción neta de ácidos, acidez titulable y buffers urinarios</li>
+                            <li>Entornos locales de pH: organelas, secreción gástrica y órganos que secretan bicarbonato</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="free-note">
+                    <strong>Todo Fisio Manía sigue siendo gratuito.</strong>
+                    Las clases en YouTube, las páginas por tema y las simulaciones no cambian.
+                    El curso es un material aparte, en inglés, para quien quiera un recorrido completo.
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>© Fisio Manía 2026 · Fisiología Humana Fácil</div>
+            <div class="footer-links">
+                <a href="https://www.youtube.com/channel/UCHf85J5ad4OTphK9Aykw3cg" target="_blank" rel="noopener">YouTube</a>
+                <a href="cursos.html">Cursos</a>
+                <a href="sobre-fisiomania.html">Sobre Fisio Manía</a>
+                <a href="mailto:mariv@fmed.uba.ar">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.querySelector('.nav-toggle');
+        const links = document.querySelector('#navLinks');
+
+        toggle.addEventListener('click', () => {
+            const open = links.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        links.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                links.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+
+</body>
+</html>

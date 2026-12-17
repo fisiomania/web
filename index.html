@@ -704,6 +704,7 @@
             <div class="nav-links" id="navLinks">
                 <a href="#aprender">Aprender</a>
                 <a href="#simulaciones">Simulaciones</a>
+                <a href="cursos.html">Cursos</a>
                 <a href="sobre-fisiomania.html">Sobre Fisio Manía</a>
                 <a href="https://www.youtube.com/channel/UCHf85J5ad4OTphK9Aykw3cg" target="_blank" rel="noopener" class="nav-cta">YouTube ↗</a>
             </div>
@@ -912,15 +913,15 @@
 
                     <div class="stats" aria-label="Fisio Manía en números">
                         <div class="stat">
-                            <strong>+66</strong>
+                            <strong data-stat="clases">+70</strong>
                             <span>clases originales</span>
                         </div>
                         <div class="stat">
-                            <strong>+1.750</strong>
+                            <strong data-stat="suscriptores">+1.980</strong>
                             <span>suscriptores</span>
                         </div>
                         <div class="stat">
-                            <strong>+99.000</strong>
+                            <strong data-stat="visualizaciones">+128.000</strong>
                             <span>visualizaciones</span>
                         </div>
                     </div>
@@ -946,6 +947,7 @@
             <div>© Fisio Manía 2026 · Fisiología Humana Fácil</div>
             <div class="footer-links">
                 <a href="https://www.youtube.com/channel/UCHf85J5ad4OTphK9Aykw3cg" target="_blank" rel="noopener">YouTube</a>
+                <a href="cursos.html">Cursos</a>
                 <a href="sobre-fisiomania.html">Sobre Fisio Manía</a>
                 <a href="mailto:mariv@fmed.uba.ar">Contacto</a>
             </div>
@@ -967,6 +969,21 @@
                 toggle.setAttribute('aria-expanded', 'false');
             });
         });
+
+        // Números del canal: canal.json lo actualiza todos los días actualizar_videos.py.
+        // Si no carga, quedan los valores escritos en el HTML.
+        fetch('canal.json', { cache: 'no-cache' })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(canal => {
+                const redondeo = { clases: 1, suscriptores: 10, visualizaciones: 1000 };
+                document.querySelectorAll('[data-stat]').forEach(el => {
+                    const valor = canal[el.dataset.stat];
+                    if (typeof valor !== 'number' || valor <= 0) return;
+                    const paso = redondeo[el.dataset.stat] || 1;
+                    el.textContent = '+' + (Math.floor(valor / paso) * paso).toLocaleString('es-AR');
+                });
+            })
+            .catch(() => {});
     </script>
 
 </body>
